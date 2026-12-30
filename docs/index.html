@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacBoard: clipboard history for Mac</title>
+<meta name="description" content="MacBoard remembers the text, images and files you copy on your Mac. Press ⇧⌘V to paste any of them. Free, for macOS 14 or later.">
+<link rel="canonical" href="https://macboard.raselparvez.com/">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#b3a6ec">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MacBoard: clipboard history for Mac">
+<meta property="og:description" content="Everything you copied, one shortcut away. Free for macOS 14 or later.">
+<meta property="og:url" content="https://macboard.raselparvez.com/">
+<meta property="og:image" content="https://macboard.raselparvez.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MacBoard","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14 or later","url":"https://macboard.raselparvez.com/","downloadUrl":"https://github.com/gmraselparvez/macboard/releases/latest/download/MacBoard.zip","license":"https://github.com/gmraselparvez/macboard/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Rasel Parvez","url":"https://raselparvez.com"}}
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --lavender: #b3a6ec; --violet: #55449f; --ink: #1f1838; --soft: #4b4368;
+    --sheet: #fff; --paper: #f5f3fd; --line: #ddd7f4; --coral: #fb8a7e; --blue: #6f83dc;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+  h1 { font-size: clamp(2.5rem, 6.2vw, 4.5rem); line-height: 1.02; letter-spacing: -.035em; word-spacing: .06em; font-weight: 750; text-wrap: balance; }
+  h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.1; letter-spacing: -.025em; word-spacing: .04em; font-weight: 700; text-wrap: balance; }
+  h3 { font-size: 1.0625rem; font-weight: 650; }
+  kbd { font: 600 .82em/1 -apple-system, system-ui, sans-serif; display: inline-block; min-width: 1.9em; padding: .42em .5em; text-align: center; background: #fff; color: var(--ink); border-radius: 7px; box-shadow: 0 1px 0 1px #cfc7ee, 0 3px 0 #bdb3e6; }
+
+  /* Top */
+  .top { background: linear-gradient(170deg, #c3b8f4, var(--lavender) 45%, #a797e6); padding-bottom: 76px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
+  .brand img { width: 40px; height: 40px; }
+  nav div { display: flex; gap: 24px; font-size: .9375rem; font-weight: 550; }
+  nav div a { text-decoration: none; padding: 8px 0; } nav div a:hover { text-decoration: underline; }
+  .intro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px 64px; align-items: end; padding: 52px 0 48px; }
+  .intro p { font-size: 1.1875rem; line-height: 1.5; max-width: 32em; }
+  .button { display: inline-block; background: var(--ink); color: #fff; font-weight: 650; text-decoration: none; padding: 15px 24px; border-radius: 14px; margin-top: 22px; transition: background .15s; }
+  .button:hover { background: #3a2f66; }
+  .intro .facts { font-size: .9375rem; margin-top: 12px; color: #33295a; }
+
+  /* Demo */
+  .demo { position: relative; background: var(--sheet); border-radius: 18px; box-shadow: 0 30px 70px -24px rgba(48, 32, 110, .55); min-height: 508px; overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #eeebf9; font-size: .8125rem; color: var(--soft); }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #dcd6f2; } .bar span { margin-left: 8px; font-weight: 600; }
+  .bar button { margin-left: auto; }
+  .plain { font: inherit; font-weight: 600; color: var(--violet); background: none; border: 0; padding: 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .note { padding: 28px 32px; width: calc(100% - 440px); overflow-wrap: anywhere; }
+  .note p { min-height: 1.55em; margin-bottom: 10px; }
+  .note .put { animation: put .9s ease-out; border-radius: 6px; }
+  @keyframes put { from { background: #ffd9d4; } }
+  .caret { display: inline-block; width: 2px; height: 1.15em; background: var(--coral); vertical-align: text-bottom; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .picture { display: block; width: 100%; max-width: 220px; height: 92px; border-radius: 8px; background: radial-gradient(circle at 76% 30%, #fff3d6 0 11px, transparent 12px), radial-gradient(ellipse at 22% 118%, #4f6bc4 0 52%, transparent 53%), radial-gradient(ellipse at 82% 128%, #6f5fb8 0 58%, transparent 59%), linear-gradient(#fbb9a8, #fbdcc4); }
+  .file { display: inline-flex; gap: 8px; align-items: center; } .file svg { width: 16px; height: 18px; flex: none; }
+
+  .popup { position: absolute; top: 60px; right: 28px; width: 380px; background: #fbfaff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 20px 44px -14px rgba(48, 32, 110, .45); font-size: .875rem; transform-origin: 0 0; transition: opacity .14s, transform .14s, visibility .14s; }
+  .popup.closed { opacity: 0; transform: scale(.97); visibility: hidden; }
+  .popup input { width: 100%; font: inherit; font-size: 1rem; border: 0; background: none; padding: 13px 16px; color: var(--ink); border-bottom: 1px solid var(--line); border-radius: 14px 14px 0 0; }
+  .popup input::placeholder { color: #6d6588; } .popup input:focus { outline: none; border-bottom-color: var(--violet); }
+  .rows { list-style: none; padding: 8px; height: 312px; overflow: auto; }
+  .rows li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 11px; margin-bottom: 4px; border-radius: 8px; background: #f1eefb; cursor: pointer; }
+  .rows li:hover { background: #e9e4fa; } .rows li[aria-selected=true] { background: #d5ccf6; }
+  .rows small { display: block; font-size: .75rem; color: #5a5277; margin-top: 3px; } .rows li > span:last-child { font-size: .75rem; color: #5a5277; white-space: nowrap; }
+  .rows .picture { width: 150px; height: 62px; } .none { padding: 40px 0; text-align: center; color: var(--soft); }
+  .popup footer { border-top: 1px solid var(--line); padding: 9px; text-align: center; font-size: .75rem; color: #5a5277; }
+  .try { margin-top: 20px; text-align: center; font-size: .9375rem; color: #33295a; }
+
+  /* Rest */
+  section { padding: 88px 0; }
+  .split { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px 72px; }
+  .split > div > p { margin-top: 14px; color: var(--soft); max-width: 28em; }
+  .keys { border-top: 1px solid var(--line); }
+  .keys div { display: grid; grid-template-columns: 148px 1fr; gap: 20px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .private { background: var(--ink); color: #f3f0ff; }
+  .private .split > div > p, .private dd { color: #c9c0ea; } .private dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
+  .private dt { font-weight: 650; margin-bottom: 4px; } .private dd { font-size: 1rem; }
+  .steps { list-style: none; counter-reset: s; display: grid; gap: 26px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; }
+  .steps li::before { content: counter(s); font-size: 1.5rem; line-height: 1.1; font-weight: 700; color: var(--violet); }
+  .steps p { color: var(--soft); margin-top: 2px; }
+  .end { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: .9375rem; color: var(--soft); }
+  .end .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; } .end .wrap span { margin-right: auto; }
+
+  @media (max-width: 860px) {
+    .intro, .split { grid-template-columns: 1fr; } .intro { padding: 32px 0 36px; gap: 20px; }
+    .note { width: auto; padding: 20px 20px 24px; min-height: 180px; }
+    .popup { position: static; width: auto; margin: 0 12px 12px; } .popup.closed { display: none; }
+    .demo { min-height: 0; } section { padding: 64px 0; } .top { padding-bottom: 48px; }
+  }
+  @media (max-width: 520px) { .private dl { grid-template-columns: 1fr; gap: 24px; } .keys div { grid-template-columns: 116px 1fr; } nav div { gap: 18px; } }
+  @media (prefers-reduced-motion: reduce) { *, html { animation: none !important; transition: none !important; scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="./"><img src="icon.png" alt="" width="40" height="40">MacBoard</a>
+      <div><a href="#install">Install</a><a href="https://github.com/gmraselparvez/macboard">GitHub</a></div>
+    </nav>
+    <header class="intro">
+      <h1>Everything you copied, one shortcut away.</h1>
+      <div>
+        <p>Your Mac only remembers the last thing you copied. MacBoard remembers the rest: press <kbd>⇧⌘V</kbd> and pick what to paste. If you miss Win+V from Windows, this is it.</p>
+        <a class="button" href="https://github.com/gmraselparvez/macboard/releases/latest/download/MacBoard.zip">Download for Mac</a>
+        <p class="facts">Free. macOS 14 or later, Apple silicon and Intel.</p>
+      </div>
+    </header>
+
+    <div class="demo" id="demo">
+      <div class="bar"><i></i><i></i><i></i><span>Note</span><button class="plain" id="clear" type="button">Start over</button></div>
+      <div class="note" id="note" aria-live="polite"></div>
+      <div class="popup" id="popup">
+        <input id="search" type="text" placeholder="Search clipboard history" aria-label="Search the example clipboard history" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="rows">
+        <ul class="rows" id="rows" role="listbox" aria-label="Example clipboard history"></ul>
+        <footer>↩ Paste &nbsp; ↑↓ Choose &nbsp; esc Close</footer>
+      </div>
+    </div>
+    <p class="try">Try it: click anything in the list to paste it into the note. <button class="plain" id="toggle" type="button">Open or close the history</button></p>
+  </div>
+</div>
+
+<main>
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>Made for the keyboard</h2>
+        <p>The history opens next to your text cursor and pastes straight into the app you are using. Text keeps its formatting, and images and copied files work too.</p>
+      </div>
+      <dl class="keys">
+        <div><dt><kbd>⇧⌘V</kbd></dt><dd>Open the history. You can record any other shortcut in settings.</dd></div>
+        <div><dt><kbd>↩</kbd></dt><dd>Paste the selected item</dd></div>
+        <div><dt><kbd>⇧↩</kbd></dt><dd>Paste it as plain text</dd></div>
+        <div><dt><kbd>⌘1</kbd> to <kbd>⌘9</kbd></dt><dd>Paste one of the first nine items</dd></div>
+        <div><dt><kbd>⌘P</kbd></dt><dd>Pin an item, so it stays at the top and is never deleted automatically</dd></div>
+        <div><dt><kbd>⌘⌫</kbd></dt><dd>Delete an item</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="private">
+    <div class="wrap split">
+      <div>
+        <h2>What you copy stays on your Mac</h2>
+        <p>There is no account and no cloud sync. MacBoard goes online only to look for updates on GitHub.</p>
+      </div>
+      <dl>
+        <div><dt>Cleared after a day</dt><dd>Items you haven't pinned are deleted after 1 day. You can keep them longer, or forever.</dd></div>
+        <div><dt>Skips marked passwords</dt><dd>Copies that password managers mark as private are not saved. Other passwords you copy are.</dd></div>
+        <div><dt>Pause any time</dt><dd>Turn recording off in settings when you don't want copies saved.</dd></div>
+        <div><dt>Not encrypted</dt><dd>History is a file only your Mac user account can open, but its contents are not encrypted.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap split">
+      <div>
+        <h2>Install it in a few minutes</h2>
+        <p>MacBoard isn't notarized by Apple, so macOS asks you to confirm the first time you open it.</p>
+        <a class="button" href="https://github.com/gmraselparvez/macboard/releases/latest/download/MacBoard.zip">Download for Mac</a>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Move it to Applications</h3><p>Unzip the download and drag MacBoard into your Applications folder.</p></div></li>
+        <li><div><h3>Confirm you want to open it</h3><p>Open MacBoard once. When macOS blocks it, go to System Settings, then Privacy &amp; Security, and choose Open Anyway.</p></div></li>
+        <li><div><h3>Allow it to paste</h3><p>In MacBoard, choose Allow in System Settings and turn on MacBoard under Accessibility. Without this, you pick an item and press ⌘V yourself.</p></div></li>
+        <li><div><h3>Turn on Open at login</h3><p>MacBoard only saves copies while it is running. After this, updates install by themselves.</p></div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <span>Made by <a href="https://raselparvez.com">Rasel Parvez</a></span>
+    <a href="https://github.com/gmraselparvez/macboard/releases">Releases</a>
+    <a href="https://github.com/gmraselparvez/macboard/blob/main/LICENSE">MIT licence</a>
+    <a href="https://github.com/gmraselparvez/macboard/issues">Report a problem</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const icon = '<svg viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9.5 1H3a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 3 17h10a1.5 1.5 0 0 0 1.5-1.5V6zM9.5 1v5h5"/></svg>';
+  const clips = [
+    ['Meeting moved to 15:00, room 2B', 'Mail', '1 minute ago'],
+    ['Photo of hills at sunset', 'Photos', '4 minutes ago', '<span class="picture" role="img" aria-label="Hills at sunset"></span>'],
+    ['Invoice-0142.pdf', 'Finder', '12 minutes ago', `<span class="file">${icon}Invoice-0142.pdf</span>`],
+    ['https://raselparvez.com', 'Safari', '26 minutes ago'],
+    ['Keizersgracht 120, 1015 CW Amsterdam', 'Maps', '1 hour ago'],
+    ['#B3A6EC', 'Figma', '2 hours ago'],
+  ].map(([text, app, time, html]) => ({ text, app, time, html: html || text }));
+  let shown = clips, at = 0;
+  const caret = '<span class="caret"></span>';
+
+  function draw() {
+    const query = $('search').value.trim().toLowerCase();
+    shown = clips.filter(c => (c.text + ' ' + c.app).toLowerCase().includes(query));
+    at = Math.max(0, Math.min(at, shown.length - 1));
+    $('rows').innerHTML = shown.map((c, i) =>
+      `<li role="option" id="row${i}" data-i="${i}" aria-selected="${i === at}"><span>${c.html}<small>${c.app} · ${c.time}</small></span><span>⌘${i + 1}</span></li>`
+    ).join('') || '<li class="none" style="background:none;display:block;cursor:default">No matches</li>';
+    $('search').setAttribute('aria-activedescendant', shown.length ? 'row' + at : '');
+  }
+  function reset() { $('note').innerHTML = `<p>Hi Mira,</p><p>Here is what you asked for:</p><p>${caret}</p>`; }
+  function toggle(open = $('popup').classList.contains('closed')) {
+    $('popup').classList.toggle('closed', !open);
+    $('search').setAttribute('aria-expanded', open);
+    if (open) { $('search').value = ''; at = 0; draw(); $('search').focus({ preventScroll: true }); }
+  }
+  function paste(i) {
+    if (!shown[i]) return;
+    const last = $('note').lastElementChild;
+    last.innerHTML = shown[i].html; last.className = 'put';
+    $('note').insertAdjacentHTML('beforeend', `<p>${caret}</p>`);
+    if ($('note').children.length > 8) $('note').children[2].remove();
+  }
+  $('rows').addEventListener('click', e => { const row = e.target.closest('[data-i]'); if (row) { at = +row.dataset.i; draw(); paste(at); } });
+  $('search').addEventListener('input', () => { at = 0; draw(); });
+  $('search').addEventListener('keydown', e => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (step) { e.preventDefault(); at += step; draw(); $('row' + at)?.scrollIntoView({ block: 'nearest' }); }
+    else if (e.key === 'Enter') { e.preventDefault(); paste(at); }
+    else if (e.key === 'Escape') { toggle(false); $('toggle').focus({ preventScroll: true }); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.shiftKey && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'v') { e.preventDefault(); toggle(); }
+  });
+  $('toggle').addEventListener('click', () => toggle());
+  $('clear').addEventListener('click', reset);
+  reset(); draw();
+})();
+</script>
+</body>
+</html>
