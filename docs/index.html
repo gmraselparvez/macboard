@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#e9e8ec">
+<meta name="theme-color" content="#f4f3f6">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MacBoard: clipboard history for Mac">
 <meta property="og:description" content="Paste the link you copied earlier. Free for macOS 14 or later.">
@@ -20,7 +20,7 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"MacBoard","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14 or later","url":"https://macboard.raselparvez.com/","downloadUrl":"https://github.com/gmraselparvez/macboard/releases/latest/download/MacBoard.zip","license":"https://github.com/gmraselparvez/macboard/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Rasel Parvez","url":"https://raselparvez.com"}}
 </script>
 <style>
-html, body { background: #e9e8ec; }
+html, body { background: #f4f3f6; }
 @font-face { font-family: "Instrument Sans"; src: url(instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 :root {
   color-scheme: light;
@@ -48,35 +48,43 @@ h2 { font-size: clamp(2.5rem, 5.6vw, 4.75rem); line-height: 1; }
 nav { position: fixed; z-index: 50; top: 14px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 99px; background: rgba(255,255,255,.88); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 1px 2px rgba(20,18,28,.08), 0 8px 26px -10px rgba(20,18,28,.22); font-size: .9375rem; font-weight: 550; white-space: nowrap; }
 nav a { text-decoration: none; padding: 10px 14px; border-radius: 99px; transition: background .2s; } nav a:hover { background: rgba(20,18,28,.07); }
 nav .logo { display: flex; align-items: center; gap: 8px; padding: 2px 14px 2px 4px; font-weight: 650; } nav .logo img { width: 40px; height: 40px; }
+.hero + main { position: relative; }
 nav .get { background: var(--ink); color: #fff; } nav .get:hover { background: #35323b; }
 
 /* Hero */
-.hero { min-height: max(min(100svh, 1120px), 760px); display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: clamp(96px, 14vh, 138px); overflow: clip; position: relative; }
-h1 { font-size: clamp(2.9rem, 8.3vw, 7.75rem); line-height: .98; }
-h1 .slot { display: inline-block; position: relative; color: var(--ink); background: linear-gradient(var(--coral), var(--coral)) 0 100% / 100% .09em no-repeat; padding: 0 .04em .03em; }
+.hero { --cw: clamp(150px, 21vh, 214px); --kh: clamp(104px, 15.5vh, 152px); min-height: max(min(100svh, 1120px), 700px); display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: clamp(92px, 12.5vh, 140px); overflow: clip; position: relative; background: linear-gradient(#f4f3f6, var(--bg) 46%, #d9d7df); }
+h1 { font-size: clamp(2.9rem, min(8.3vw, 12.4vh), 7.75rem); line-height: .98; }
+h1 .slot { display: inline-block; white-space: nowrap; background: linear-gradient(var(--coral), var(--coral)) 0 100% / 100% .085em no-repeat; padding: 0 .04em .03em; }
 h1 .slot b { display: inline-block; font-weight: inherit; }
-h1 .slot.swap b { animation: land .55s var(--out); }
-@keyframes land { from { transform: translateY(.45em) rotate(3deg); opacity: 0; } }
-.hero .lede { margin: 24px auto 26px; }
-.hero small { display: block; margin-top: 12px; font-size: .9375rem; color: var(--mute); }
+h1 .thumb { display: inline-block; width: .74em; height: .74em; margin-right: .13em; vertical-align: -.06em; border-radius: .17em; background: #fff; box-shadow: 0 .03em .1em rgba(30,26,44,.22); overflow: hidden; rotate: -5deg; }
+h1 .thumb svg { display: block; width: 100%; height: 100%; }
+h1 .slot.swap b { animation: land .5s var(--out); } h1 .slot.swap .thumb { animation: pop .55s var(--spring); }
+@keyframes land { from { transform: translateY(.35em); opacity: 0; } }
+@keyframes pop { from { transform: scale(.3) rotate(18deg); opacity: 0; } }
+.hero .lede { margin: clamp(14px, 2.2vh, 24px) auto clamp(16px, 2.4vh, 26px); max-width: 27em; text-wrap: balance; }
+.cta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 20px; position: relative; z-index: 6; }
+.hero small { font-size: .9375rem; color: var(--mute); }
 
-.stage { position: relative; width: 100%; flex: 1 0 auto; min-height: 410px; margin-top: 18px; }
-.keys { position: absolute; left: 50%; bottom: -26px; translate: -50% 0; display: flex; gap: 14px; z-index: 3; }
-.key { --d: 20px; border: 0; cursor: pointer; width: clamp(92px, 12.5vw, 172px); aspect-ratio: 1 / 1.02; border-radius: 24%/23%; padding: 5px 9px 26px; background: linear-gradient(90deg, #b2afba, #cfcdd5 12% 88%, #aeabb7); box-shadow: 0 26px 34px -12px rgba(30,26,44,.42), inset 0 -3px 5px rgba(30,26,44,.2); transition: transform .12s, padding .12s, box-shadow .12s; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.key span { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 100%; height: 100%; padding: 11% 13%; border-radius: 22%; background: linear-gradient(165deg, #fff, #f1f0f4 60%, #e7e5eb); box-shadow: inset 0 2px 1px #fff, inset 0 -5px 10px rgba(60,54,80,.06); font-size: clamp(2rem, 4.2vw, 3.6rem); line-height: 1; font-weight: 500; }
-.key em { font-style: normal; font-size: clamp(.7rem, 1vw, .9375rem); color: var(--mute); font-weight: 550; }
-.key.v span { background: linear-gradient(165deg, #ff8b7a, var(--coral) 60%, #f7604b); box-shadow: inset 0 2px 1px #ffb3a8, inset 0 -5px 10px rgba(140,30,10,.12); } .key.v { background: linear-gradient(90deg, #b53a28, #d65240 12% 88%, #b03624); } .key.v em { color: var(--ink); }
-.key.down { transform: translateY(15px); padding-bottom: 11px; box-shadow: 0 10px 14px -8px rgba(30,26,44,.5), inset 0 -2px 3px rgba(30,26,44,.2); }
+.stage { position: relative; width: 100%; flex: 1 0 auto; min-height: calc(var(--cw) * 1.24 + var(--kh) * .74 + 66px); }
+.keys { position: absolute; left: 0; right: 0; bottom: 26px; display: flex; justify-content: center; gap: 12px; z-index: 3; pointer-events: none; transform: perspective(1000px) rotateX(20deg); transform-origin: 50% 100%; }
+.keys::before { content: ""; position: absolute; left: 50%; bottom: -16px; width: calc(var(--kh) * 4); height: 46px; translate: -50% 0; border-radius: 50%; background: rgba(40,34,58,.34); filter: blur(20px); }
+.key { position: relative; border: 0; cursor: pointer; width: calc(var(--kh) * 1.06); height: var(--kh); border-radius: 26px; padding: 4px 8px 22px; background: linear-gradient(90deg, #a5a2ae, #cbc9d2 9% 91%, #a09daa); box-shadow: inset 0 -4px 6px rgba(30,26,44,.22), 0 2px 2px rgba(30,26,44,.25); transition: transform .11s, padding .11s; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.key.wide { width: calc(var(--kh) * 1.42); }
+.key span { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 100%; height: 100%; padding: 12% 14%; border-radius: 21px; background: radial-gradient(ellipse at 50% 120%, #fff, transparent 70%), linear-gradient(175deg, #fdfdfe, #e9e7ed); box-shadow: inset 0 1.5px 1px #fff, 0 1px 3px rgba(30,26,44,.18); font-size: calc(var(--kh) * .34); line-height: 1; font-weight: 500; }
+.key.wide span { padding-inline: 10%; }
+.key em { font-style: normal; font-size: clamp(.75rem, calc(var(--kh) * .105), .9375rem); color: var(--mute); font-weight: 550; }
+.key.v { background: linear-gradient(90deg, #a93422, #d5513f 9% 91%, #a43120); } .key.v em { color: var(--ink); }
+.key.v span { background: radial-gradient(ellipse at 50% 120%, #ff9181, transparent 70%), linear-gradient(175deg, #ff8a78, #fb6752); box-shadow: inset 0 1.5px 1px #ffb9af, 0 1px 3px rgba(90,20,6,.3); }
+.key.down { transform: translateY(13px); padding-bottom: 9px; }
 
-.fan { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.card { --w: clamp(104px, 13.4vw, 190px); position: absolute; left: 50%; bottom: clamp(74px, 9.4vw, 128px); width: var(--w); height: calc(var(--w) * 1.22); margin-left: calc(var(--w) / -2); border: 0; border-radius: 20px; background: #fff; text-align: left; cursor: pointer; padding: 0; overflow: hidden; box-shadow: 0 1px 1px rgba(30,26,44,.08), 0 18px 34px -14px rgba(30,26,44,.4);
-  transform: translate(calc(var(--i) * var(--w) * .93), calc(var(--i) * var(--i) * 7px)) rotate(calc(var(--i) * 4.5deg)); transition: transform .65s var(--spring), opacity .3s; transition-delay: calc(var(--n) * 38ms); pointer-events: auto; display: flex; flex-direction: column; justify-content: space-between; }
-.card:hover, .card:focus-visible { transform: translate(calc(var(--i) * var(--w) * .93), calc(var(--i) * var(--i) * 7px - 20px)) rotate(calc(var(--i) * 2deg)) scale(1.04); transition-delay: 0s; transition-duration: .3s; z-index: 5; }
-.closed .card { transform: translate(calc(var(--i) * 12px), 70%) rotate(0) scale(.6); opacity: 0; pointer-events: none; visibility: hidden; transition: transform .32s cubic-bezier(.4,0,.8,.4), opacity .2s .12s, visibility 0s .32s; }
-.card .in { padding: 14px 15px 0; font-size: clamp(.8rem, 1.18vw, 1.0625rem); line-height: 1.28; font-weight: 550; overflow-wrap: anywhere; }
-.card .from { padding: 0 15px 13px; font-size: .8125rem; color: var(--mute); }
-.card svg.pic { aspect-ratio: auto; display: block; width: 100%; height: 66%; } .card svg.doc { width: 34px; height: 34px; display: block; margin-bottom: 10px; }
-.card.on::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 4px solid var(--coral); }
+.fan { position: absolute; inset: 0; z-index: 2; pointer-events: none; translate: var(--px, 0) var(--py, 0); transition: translate .5s var(--out); }
+.card { --t: translate(calc(var(--i) * var(--cw) * .9), calc(var(--i) * var(--i) * 8px)) rotate(calc(var(--i) * 4.6deg)); position: absolute; left: 50%; bottom: calc(var(--kh) * .74 + 26px); width: var(--cw); height: calc(var(--cw) * 1.24); margin-left: calc(var(--cw) / -2); border: 0; border-radius: 22px; background: #fff; text-align: left; cursor: pointer; padding: 0; overflow: hidden; box-shadow: 0 0 0 1px rgba(30,26,44,.05), 0 2px 4px rgba(30,26,44,.06), 0 22px 38px -16px rgba(30,26,44,.42); transform: var(--t); transition: transform .65s var(--spring), opacity .3s, box-shadow .2s; transition-delay: calc(var(--n) * 38ms); pointer-events: auto; display: flex; flex-direction: column; }
+.card:hover, .card:focus-visible { transform: translate(calc(var(--i) * var(--cw) * .9), calc(var(--i) * var(--i) * 8px - 24px)) rotate(calc(var(--i) * 2deg)) scale(1.05); transition-delay: 0s; transition-duration: .3s; z-index: 5; }
+.closed .card { transform: translate(calc(var(--i) * 12px), 75%) rotate(0) scale(.55); opacity: 0; pointer-events: none; visibility: hidden; transition: transform .32s cubic-bezier(.4,0,.8,.4), opacity .2s .12s, visibility 0s .32s; }
+.card .cap { padding: 13px 15px 11px; font-size: .9375rem; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; } .card .cap span { display: block; font-weight: 400; font-size: .8125rem; color: var(--mute); letter-spacing: 0; }
+.card .art { flex: 1; margin: 0 7px 7px; border-radius: 16px; overflow: hidden; display: block; min-height: 0; position: relative; } .card .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card.on { box-shadow: 0 0 0 4px var(--coral), 0 22px 38px -16px rgba(30,26,44,.42); }
+.fly { position: fixed; z-index: 40; margin: 0; pointer-events: none; transition: none; }
 
 /* Entrance. Resting state is visible, so nothing disappears without JS. */
 @media (prefers-reduced-motion: no-preference) {
@@ -124,23 +132,28 @@ footer { background: var(--ink); color: #b9b5c1; font-size: .9375rem; padding: 0
 .dark :focus-visible, footer :focus-visible { outline-color: #fff; }
 
 @media (max-width: 900px) {
-  .hero { min-height: clamp(720px, 100svh, 860px); }
+  .hero { min-height: clamp(660px, 100svh, 900px); }
   .cols { display: flex; flex-direction: column; gap: 0; } .cols > div:last-child { display: contents; } .stick { order: -1; width: 100%; top: 70px; height: 398px; z-index: 2; background: #fff; padding: 6px 0 12px; } .tray { padding: 14px; border-radius: 26px; }
   .step { min-height: 0; padding: 40px 0 210px; } .step:last-child { padding-bottom: 60px; } .rec .box, .install { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr 1fr; margin-top: 52px; }
   .story { padding-top: 88px; } .dark { padding: 96px 0 88px; } .install { margin-top: 110px; } .item { height: 50px; }
 }
 @media (max-width: 600px) {
-  .wrap { width: calc(100% - 40px); } nav .how { display: none; } .hero { padding-top: 100px; } .hero .lede { padding: 0 20px; font-size: 1.0625rem; margin: 18px auto 22px; }
-  .stage { min-height: 330px; } .key { width: 106px; } .keys { gap: 10px; bottom: -14px; } .card { --w: 138px; border-radius: 18px; bottom: 108px; height: 184px; } .card.far { display: none; } .card .in { padding: 11px 12px 0; } .card .from { padding: 0 12px 10px; font-size: .75rem; } .card svg.doc { width: 26px; height: 26px; margin-bottom: 6px; }
+  .wrap { width: calc(100% - 40px); } nav .how { display: none; } .hero { --cw: clamp(142px, 22.5vh, 206px); --kh: min(25vw, 112px); padding-top: 96px; } h1 { font-size: clamp(2.4rem, 12vw, 3.4rem); } h1 .thumb { display: none; } .hero .lede { padding: 0 20px; font-size: 1.0625rem; margin: 16px auto 20px; } .cta { flex-direction: column; } .keys { gap: 8px; }
+  .card.far { display: none; }
   .rec .box { margin-inline: -8px; border-radius: 32px; padding: 36px 20px 20px; } .story, .dark { border-radius: 34px 34px 0 0; } .caps span { padding: 0 10px; }
 }
-@media (max-height: 1000px) and (min-width: 901px) { h1 { font-size: clamp(2.9rem, 7vw, 6rem); } .hero { padding-top: 84px; min-height: max(100svh, 700px); } .stage { min-height: 300px; margin-top: 8px; } .keys { bottom: -12px; } .hero .lede { margin: 16px auto 18px; } .card { --w: clamp(142px, 19.5vh, 188px); bottom: clamp(88px, 12.5vh, 124px); } .card .in { font-size: .9375rem; } .key { width: clamp(118px, 16.5vh, 164px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="pic" viewBox="0 0 160 130" preserveAspectRatio="xMidYMid slice"><rect width="160" height="130" fill="#ffd9c2"/><circle cx="112" cy="46" r="17" fill="#fff6e3"/><path d="M0 92 46 48l30 30 26-20 58 48v24H0z" fill="#8d86b8"/><path d="M0 112c40-26 74-22 160-4v22H0z" fill="#37324f"/></symbol>
+  <symbol id="a-photo" viewBox="0 0 180 150" preserveAspectRatio="xMidYMid slice"><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ff9e7d"/><stop offset=".7" stop-color="#ffdcb8"/></linearGradient><rect width="180" height="150" fill="url(#sky)"/><circle cx="118" cy="58" r="20" fill="#fff4dc"/><path d="M0 96 42 56l26 24 30-34 82 66v38H0z" fill="#b77f98"/><path d="M0 118 58 84l44 28 36-18 42 24v32H0z" fill="#6d5480"/><path d="M0 134c50-20 110-18 180 2v14H0z" fill="#35294a"/></symbol>
+  <symbol id="a-address" viewBox="0 0 180 150" preserveAspectRatio="xMidYMid slice"><rect width="180" height="150" fill="#e6ebdf"/><path d="M-10 118C40 92 70 132 190 96v64H-10z" fill="#a9d2ea"/><path d="M104-5h48v46h-48z" fill="#c4dfb4"/><g fill="none" stroke="#fff" stroke-width="9"><path d="M-5 34 185 58M46-5 30 118M128-5l-14 110M-5 84l190 6"/></g><path d="M80 32c13 0 22 10 22 22 0 16-22 36-22 36S58 70 58 54c0-12 9-22 22-22z" fill="#ff6f5b"/><circle cx="80" cy="54" r="8" fill="#fff"/></symbol>
+  <symbol id="a-link" viewBox="0 0 180 150" preserveAspectRatio="xMidYMid slice"><rect width="180" height="150" fill="#1d1b22"/><g fill="none" stroke="#ff6f5b" stroke-width="13" stroke-linecap="round"><path d="M80 86a25 25 0 0 0 35 0l17-17a25 25 0 0 0-35-35l-7 7"/><path d="M100 64a25 25 0 0 0-35 0L48 81a25 25 0 0 0 35 35l7-7"/></g></symbol>
+  <symbol id="a-invoice" viewBox="0 0 180 150" preserveAspectRatio="xMidYMid slice"><rect width="180" height="150" fill="#dfe4f7"/><path d="M42 20h76l24 24v116H42z" fill="#fff"/><path d="M118 20v24h24z" fill="#bcc6ec"/><rect x="56" y="36" width="34" height="9" rx="4.500" fill="#4d62c4"/><g fill="#d5d9ea"><rect x="56" y="60" width="72" height="6" rx="3"/><rect x="56" y="74" width="72" height="6" rx="3"/><rect x="56" y="88" width="46" height="6" rx="3"/></g><rect x="88" y="106" width="40" height="13" rx="6.500" fill="#1d1b22"/></symbol>
+  <symbol id="a-reply" viewBox="0 0 180 150" preserveAspectRatio="xMidYMid slice"><rect width="180" height="150" fill="#d8efe3"/><rect x="22" y="22" width="92" height="38" rx="19" fill="#fff"/><rect x="38" y="37" width="58" height="8" rx="4" fill="#bfcfc6"/><path d="M160 74v26a22 22 0 0 0 6 14c-9 1-15-1-19-5H78a21 21 0 0 1-21-21v-1a21 21 0 0 1 21-21h74a8 8 0 0 1 8 8z" fill="#1f8a5b"/><g fill="#fff"><rect x="76" y="78" width="64" height="7" rx="3.500"/><rect x="76" y="92" width="40" height="7" rx="3.500"/></g></symbol>
+  <symbol id="a-number" viewBox="0 0 180 150" preserveAspectRatio="xMidYMid slice"><rect width="180" height="150" fill="#ffe3a6"/><g fill="#1d1b22"><circle cx="54" cy="34" r="12"/><circle cx="90" cy="34" r="12"/><circle cx="126" cy="34" r="12"/><circle cx="54" cy="70" r="12"/><circle cx="126" cy="70" r="12"/><circle cx="54" cy="106" r="12"/><circle cx="90" cy="106" r="12"/><circle cx="126" cy="106" r="12"/></g><circle cx="90" cy="70" r="12" fill="#ff6f5b"/></symbol>
   <symbol id="doc" viewBox="0 0 24 28"><path d="M14.5 1.5H5A2.5 2.5 0 0 0 2.5 4v20A2.500 2.500 0 0 0 5 26.500h14a2.500 2.500 0 0 0 2.500-2.500V8.500zM14.500 1.500v7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.200-3.200a4.500 4.500 0 0 0-6.400-6.400L12 5.600M14 10a4.500 4.500 0 0 0-6.400 0l-3.200 3.200a4.500 4.500 0 0 0 6.400 6.400l1.200-1.200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="txt" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -157,8 +170,8 @@ footer { background: var(--ink); color: #b9b5c1; font-size: .9375rem; padding: 0
 </nav>
 
 <header class="hero">
-  <h1>Paste the <span class="slot" id="slot"><b>link</b></span><br>you copied earlier.</h1>
-  <p class="lede">MacBoard keeps a history of what you copy on your Mac. Press three keys, pick one, and it's pasted.</p>
+  <h1>Paste the <span class="slot" id="slot"><i class="thumb" aria-hidden="true"><svg><use href="#a-link"/></svg></i><b>link</b></span><br>you copied earlier.</h1>
+  <p class="lede">MacBoard keeps a history of what you copy on your Mac. Press three keys, pick one, done.</p>
   <div class="cta">
     <a class="pill" href="https://github.com/gmraselparvez/macboard/releases/latest/download/MacBoard.zip"><svg aria-hidden="true"><use href="#down"/></svg>Download for Mac</a>
     <small>Free. macOS 14 or later.</small>
@@ -167,7 +180,7 @@ footer { background: var(--ink); color: #b9b5c1; font-size: .9375rem; padding: 0
     <div class="fan" id="fan" role="group" aria-label="Example clipboard history"></div>
     <div class="keys" role="group" aria-label="Press to open or close the example history">
       <button class="key" type="button" data-key="Shift" aria-label="Shift"><span>⇧<em>shift</em></span></button>
-      <button class="key" type="button" data-key="Meta" aria-label="Command"><span>⌘<em>command</em></span></button>
+      <button class="key wide" type="button" data-key="Meta" aria-label="Command"><span>⌘<em>command</em></span></button>
       <button class="key v" type="button" data-key="v" aria-label="V"><span>V<em>try me</em></span></button>
     </div>
   </div>
@@ -243,39 +256,70 @@ footer { background: var(--ink); color: #b9b5c1; font-size: .9375rem; padding: 0
 
   /* Hero: keys, cards, headline */
   const cards = [
-    ['address', 'Keizersgracht 120, Amsterdam', 'Maps'],
-    ['photo', use('pic', 'pic'), 'Photos', 1],
-    ['link', use('link', 'doc') + 'raselparvez.com', 'Safari'],
-    ['invoice', use('doc', 'doc') + 'Invoice-0142.pdf', 'Finder'],
-    ['reply', 'Thanks! Friday at 15:00 works for me.', 'Mail'],
-    ['phone number', '020 555 0142', 'Messages'],
+    ['address', 'Keizersgracht 120', 'Maps'], ['photo', 'Sunset.jpg', 'Photos'], ['link', 'raselparvez.com', 'Safari'],
+    ['invoice', 'Invoice-0142.pdf', 'Finder'], ['reply', 'Friday at 15:00?', 'Mail'], ['number', '020 555 0142', 'Messages'],
   ];
-  const mid = (cards.length - 1) / 2;
-  $('fan').innerHTML = cards.map(([word, html, app, raw], n) =>
-    `<button type="button" class="card${n === 0 || n === cards.length - 1 ? ' far' : ''}${word === 'link' ? ' on' : ''}" style="--i:${n - mid};--n:${n}" data-n="${n}" aria-label="Paste the ${word}">${raw ? html : `<span class="in">${html}</span>`}<span class="from">${app}</span></button>`).join('');
-  const stage = $('stage'), keys = [...document.querySelectorAll('.key')];
+  const mid = (cards.length - 1) / 2, last = cards.length - 1;
+  $('fan').innerHTML = cards.map(([word, title, app], n) =>
+    `<button type="button" class="card${n === 0 || n === last ? ' far' : ''}${word === 'link' ? ' on' : ''}" style="--i:${n - mid};--n:${n}" aria-label="Paste the ${word}"><span class="cap">${title}<span>${app}</span></span><span class="art">${use('a-' + word)}</span></button>`).join('');
+  const stage = $('stage'), slot = $('slot'), fan = [...$('fan').children], keys = [...document.querySelectorAll('.key')];
   const open = on => stage.classList.toggle('closed', !on);
   const isOpen = () => !stage.classList.contains('closed');
   const press = (key, down) => key.classList.toggle('down', down);
   function chord() { keys.forEach((k, n) => { setTimeout(press, n * 70, k, true); setTimeout(press, 330, k, false); }); setTimeout(open, 230, !isOpen()); }
 
-  $('fan').addEventListener('click', e => {
-    const card = e.target.closest('.card'); if (!card) return;
-    document.querySelectorAll('.card').forEach(c => c.classList.toggle('on', c === card));
-    const word = cards[card.dataset.n][0], slot = $('slot');
-    slot.firstElementChild.textContent = word;
-    slot.classList.remove('swap'); void slot.offsetWidth; slot.classList.add('swap');
-    $('said').textContent = `Pasted. Paste the ${word} you copied earlier.`;
-  });
-  keys.forEach(k => k.addEventListener('click', chord));
-  if (!calm) { open(false); setTimeout(() => { if (!isOpen()) chord(); }, 1100); }
+  // Pasting: a copy of the card flies into the headline, then the word changes.
+  let latest = 0;
+  function paste(n) {
+    const card = fan[n], word = cards[n][0], turn = ++latest;
+    fan.forEach(c => c.classList.toggle('on', c === card));
+    const swap = () => {
+      if (turn !== latest) return;
+      slot.querySelector('use').setAttribute('href', '#a-' + word);
+      slot.querySelector('b').textContent = word;
+      slot.classList.remove('swap'); void slot.offsetWidth; slot.classList.add('swap');
+    };
+    const to = slot.getBoundingClientRect();
+    if (calm || !card.animate || to.bottom < 0) return swap();
+    const from = card.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, copy = card.cloneNode(true);
+    copy.classList.add('fly'); copy.classList.remove('on'); copy.tabIndex = -1; copy.setAttribute('aria-hidden', 'true');
+    Object.assign(copy.style, { left: 0, top: 0, bottom: 'auto', width: w + 'px', height: h + 'px' });
+    document.querySelector('.hero').append(copy);
+    const at = (r, scale, turnBy) => `translate(${r.left + r.width / 2 - w / 2}px, ${r.top + r.height / 2 - h / 2}px) rotate(${turnBy}deg) scale(${scale})`;
+    const tilt = (n - mid) * 4.6;
+    copy.animate([
+      { transform: at(from, 1, tilt), opacity: 1 },
+      { transform: at({ left: (from.left + to.left) / 2, width: (from.width + to.width) / 2, top: from.top * .45 + to.top * .55, height: from.height * .45 + to.height * .55 }, .72, tilt / 2), opacity: 1, offset: .55 },
+      { transform: at(to, .3, -5), opacity: 0 },
+    ], { duration: 520, easing: 'cubic-bezier(.5, 0, .25, 1)' }).finished.finally(() => copy.remove());
+    setTimeout(swap, 400);
+  }
+
+  // The hero shows itself once round, and stops as soon as someone takes over.
+  let demo; const endDemo = () => { clearInterval(demo); demo = null; };
+  function startDemo() {
+    const order = [1, 3, 4, 0, 5, 2]; let k = 0;
+    demo = setInterval(() => { if (!document.hidden && isOpen()) paste(order[k++]); if (k === order.length) endDemo(); }, 2300);
+  }
+  fan.forEach((card, n) => card.addEventListener('click', () => { takeOver(); paste(n); $('said').textContent = `Paste the ${cards[n][0]} you copied earlier.`; }));
+  let taken = false; const takeOver = () => { taken = true; endDemo(); };
+  stage.addEventListener('pointerover', e => { if (e.target.closest('.card, .key')) takeOver(); });
+  keys.forEach(k => k.addEventListener('click', () => { takeOver(); chord(); }));
+  if (!calm) {
+    open(false);
+    setTimeout(() => { if (!isOpen() && !taken) chord(); if (!taken) startDemo(); }, 1000);
+    if (matchMedia('(hover: hover)').matches) document.querySelector('.hero').addEventListener('pointermove', e => {
+      $('fan').style.setProperty('--px', `${(.5 - e.clientX / innerWidth) * 26}px`);
+      $('fan').style.setProperty('--py', `${(.5 - e.clientY / innerHeight) * 12}px`);
+    });
+  }
 
   // The keys on the page follow the keys on the visitor's keyboard.
   const match = e => keys.find(k => k.dataset.key.toLowerCase() === (e.key === 'Control' ? 'meta' : e.key.toLowerCase()));
   addEventListener('keydown', e => {
     if (recording) return;
     const key = match(e); if (key) press(key, true);
-    if (e.shiftKey && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'v' && !e.repeat) { e.preventDefault(); open(!isOpen()); setTimeout(() => keys.forEach(k => press(k, false)), 260); }
+    if (e.shiftKey && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'v' && !e.repeat) { e.preventDefault(); takeOver(); open(!isOpen()); setTimeout(() => keys.forEach(k => press(k, false)), 260); }
   });
   addEventListener('keyup', e => { const key = match(e); if (key) press(key, false); });
   addEventListener('blur', () => keys.forEach(k => press(k, false)));
